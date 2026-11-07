@@ -1,0 +1,313 @@
+# =============================================================================
+
+#  Job Hunter · configuración de ejemplo
+#  Copia este archivo como `config.yaml` y ajusta los valores.
+#  NUNCA subas `config.yaml`, tu CV ni la carpeta `data/` a un repositorio.
+# =============================================================================
+
+app:
+  # Idioma de los mensajes de consola: "es" o "en".
+  language: "es"
+
+  # true  -> NO envía correos reales (simulación segura, recomendado al empezar).
+  # false -> Envía candidaturas reales por SMTP.
+  dry_run: true
+
+  # Pide confirmación interactiva antes de un envío real.
+  require_confirmation: true
+
+  # Carpeta para historial, caché e informes.
+  data_dir: "data"
+
+  # DEBUG | INFO | WARNING | ERROR
+  log_level: "INFO"
+
+  # Límites de seguridad. El límite diario solo cuenta envíos reales.
+  max_sends_per_run: 10
+  max_sends_per_day: 30
+  max_emails_per_company: 1
+
+  # Pausa aleatoria entre envíos (segundos): [min, max].
+  send_delay_seconds: [8, 20]
+
+  # Horario silencioso opcional, por ejemplo ["22:00", "08:00"].
+  # Con respect_quiet_hours=true no se envían correos reales dentro de ese rango.
+  quiet_hours: null
+  respect_quiet_hours: true
+
+  # Cortesía con las webs que se visitan.
+  request_timeout: 15
+  request_delay_seconds: [0.5, 1.5]
+  max_response_bytes: 8000000
+  respect_robots_txt: true
+  cache_ttl_hours: 24
+
+# -----------------------------------------------------------------------------
+# Correo saliente
+# -----------------------------------------------------------------------------
+smtp:
+  server: "smtp.gmail.com"
+  port: 587
+  # starttls | ssl | none  (usa "none" solo en redes de confianza)
+  security: "starttls"
+  user: "${SMTP_USER:-tu_correo@gmail.com}"
+  # Mejor práctica: exporta SMTP_PASSWORD en tu entorno o en un .env local.
+  # En Gmail necesitas una "Contraseña de aplicación" de 16 caracteres.
+  password: "${SMTP_PASSWORD:-tu_app_password}"
+  timeout: 30
+  from_name: "Tu Nombre Completo"
+  reply_to: "${SMTP_USER:-tu_correo@gmail.com}"
+
+# -----------------------------------------------------------------------------
+# Datos del candidato
+# -----------------------------------------------------------------------------
+candidate:
+  name: "Tu Nombre Completo"
+  role_title: "Desarrollador Python / Backend"
+  cv_path: "cv.pdf"
+  email: "${SMTP_USER:-tu_correo@gmail.com}"
+  links:
+    - "https://github.com/tu_usuario"
+    - "https://www.linkedin.com/in/tu_usuario"
+  privacy_notice_url: null
+
+# -----------------------------------------------------------------------------
+# Búsqueda de ofertas
+# -----------------------------------------------------------------------------
+search:
+  keywords:
+    - "Python Developer"
+    - "Backend Engineer"
+  location:
+    - "España"
+    - "Madrid"
+    - "Barcelona"
+  remote: true
+  max_results_per_query: 15
+
+  # Resolución del dominio real de la empresa.
+  resolve_from_offer_page: true
+  try_domain_guesses: true
+  domain_guesses: [".com", ".es", ".io", ".dev", ".ai", ".org"]
+  max_domain_guesses: 4
+
+  # Mapa manual empresa -> dominio. Máxima prioridad y cero ambigüedad.
+  company_domains:
+    "Acme": "acme.com"
+    "Ejemplo SL": "ejemplo.es"
+
+  # Dominios que son portales de empleo, no la web de la empresa.
+  job_board_domains:
+    - "lever.co"
+    - "greenhouse.io"
+    - "workable.com"
+    - "ashbyhq.com"
+    - "personio.de"
+    - "join.com"
+    - "remotive.com"
+    - "arbeitnow.com"
+    - "himalayas.app"
+    - "remoteok.com"
+    - "weworkremotely.com"
+    - "wellfound.com"
+    - "adzuna.com"
+    - "adzuna.es"
+    - "jooble.org"
+    - "linkedin.com"
+    - "infojobs.net"
+    - "indeed.com"
+    - "glassdoor.com"
+    - "glassdoor.es"
+    - "talent.com"
+    - "jobs.google.com"
+
+  # ---------------------------------------------------------------------------
+  # Proveedores de ofertas
+  # ---------------------------------------------------------------------------
+  providers:
+    # APIs públicas, sin clave. Son las opciones recomendadas por defecto.
+    arbeitnow: true
+    remotive: true
+    himalayas: true
+
+    # Adzuna: https://developer.adzuna.com/ (plan gratuito)
+    adzuna:
+      enabled: false
+      app_id: "${ADZUNA_APP_ID:-}"
+      app_key: "${ADZUNA_APP_KEY:-}"
+      country: "es"
+      results_per_page: 50
+
+    # Jooble: https://jooble.org/api/about
+    jooble:
+      enabled: false
+      api_key: "${JOOBLE_API_KEY:-}"
+      results_per_page: 50
+
+    # APIs públicas de ATS. Añade las empresas que te interesen.
+    # ats: greenhouse | lever | workable | ashby | personio
+    ats:
+      enabled: true
+      companies:
+        - ats: "greenhouse"
+          slug: "stripe"
+          name: "Stripe"
+          domain: "stripe.com"
+        - ats: "lever"
+          slug: "spotify"
+          name: "Spotify"
+          domain: "spotify.com"
+        - ats: "ashby"
+          slug: "linear"
+          name: "Linear"
+          domain: "linear.app"
+
+    # SerpAPI sustituye el scraping directo de Google por búsquedas legales
+    # y estructuradas: https://serpapi.com/
+    serpapi:
+      enabled: false
+      api_key: "${SERPAPI_API_KEY:-}"
+      country: "es"
+      language: "es"
+      results_per_page: 10
+
+  # ---------------------------------------------------------------------------
+  # Mercado oculto: candidaturas espontáneas
+  # ---------------------------------------------------------------------------
+  hidden_market:
+    enabled: true
+    # Empresas concretas que quieres tener siempre en cuenta.
+    companies:
+      - name: "Ejemplo SL"
+        domain: "ejemplo.es"
+        careers_url: "https://ejemplo.es/careers"
+    max_pages_per_company: 5
+    # Consultas extra para SerpAPI (solo si hidden_market.use_serpapi=true).
+    queries:
+      - "startup Python España"
+    use_serpapi: false
+
+# -----------------------------------------------------------------------------
+# Filtros de contactos
+# -----------------------------------------------------------------------------
+filters:
+  exclude_domains:
+    - "linkedin.com"
+    - "infojobs.net"
+    - "indeed.com"
+    - "glassdoor.com"
+    - "glassdoor.es"
+    - "talent.com"
+    - "jooble.org"
+    - "adzuna.com"
+    - "adzuna.es"
+    - "facebook.com"
+    - "twitter.com"
+    - "x.com"
+    - "instagram.com"
+    - "youtube.com"
+  blacklist_email_domains:
+    - "example.com"
+    - "example.org"
+    - "example.net"
+    - "test.com"
+    - "domain.com"
+    - "email.com"
+    - "sentry.io"
+    - "wixpress.com"
+    - "w3.org"
+    - "schema.org"
+  excluded_email_patterns:
+    - "^no[-_.]?reply@"
+    - "^postmaster@"
+    - "^abuse@"
+    - "^webmaster@"
+    - "^hostmaster@"
+    - "^dpo@"
+    - "^privacy@"
+  high_priority_tokens:
+    - "rrhh"
+    - "recursoshumanos"
+    - "talento"
+    - "talent"
+    - "recruiting"
+    - "recruitment"
+    - "seleccion"
+    - "jobs"
+    - "job"
+    - "careers"
+    - "career"
+    - "empleo"
+    - "empleos"
+    - "trabaja"
+    - "people"
+  medium_priority_tokens:
+    - "contacto"
+    - "contact"
+    - "info"
+    - "hola"
+    - "hello"
+    - "administracion"
+    - "admin"
+    - "office"
+  low_priority_tokens:
+    - "support"
+    - "soporte"
+  min_contact_score: 2
+  skip_role_accounts: true
+
+# -----------------------------------------------------------------------------
+# Plantilla del correo
+# -----------------------------------------------------------------------------
+email:
+  subject_template: "Candidatura: {role_title} - {name}"
+  plain_template: |
+    Estimado equipo de {company}:
+
+    Mi nombre es {name} y me pongo en contacto con ustedes en relación con la
+    posibilidad de incorporarme como {role_title}.
+
+    He visto su publicación {job_title} ({source_url}) y creo que mi experiencia
+    en desarrollo de software, automatización y sistemas backend puede aportar
+    valor a su equipo.
+
+    Adjunto mi currículum en PDF. Quedo a su disposición para ampliar cualquier
+    información o mantener una entrevista.
+
+    Un cordial saludo,
+    {name}
+    {links}
+  html_template: |
+    <!doctype html>
+    <html lang="es">
+      <body style="font-family: system-ui, sans-serif; line-height: 1.5; color: #222;">
+        <p>Estimado equipo de <strong>{company}</strong>:</p>
+        <p>
+          Mi nombre es <strong>{name}</strong> y me pongo en contacto con ustedes
+          en relación con la posibilidad de incorporarme como <strong>{role_title}</strong>.
+        </p>
+        <p>
+          He visto su publicación <em>{job_title}</em>
+          (<a href="{source_url}">{source_url}</a>) y creo que mi experiencia
+          puede aportar valor a su equipo.
+        </p>
+        <p>Adjunto mi currículum en PDF. Quedo a su disposición para cualquier consulta.</p>
+        <p>Un cordial saludo,<br>{name}<br>{links}</p>
+      </body>
+    </html>
+  include_privacy_notice: true
+  privacy_notice: |
+    Este mensaje se envía con la única finalidad de presentar una candidatura
+    profesional. Tus datos de contacto se han obtenido de una web pública y se
+    conservarán únicamente durante el proceso de selección. Si no deseas recibir
+    más comunicaciones, responde a este correo con la palabra BAJA y eliminaré
+    tus datos.
+
+# -----------------------------------------------------------------------------
+# Almacenamiento local
+# -----------------------------------------------------------------------------
+storage:
+  history_file: "data/enviados_log.csv"
+  suppression_file: "data/do_not_contact.txt"
+  cache_dir: "data/cache"
+  report_dir: "data/reports"

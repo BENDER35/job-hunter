@@ -1,0 +1,35 @@
+# Secretos y datos personales
+config.yaml
+cv.pdf
+cv-*.pdf
+*.docx
+.env
+.env.*
+!.env.example
+data/
+!data/.gitkeep
+enviados_log.csv
+do_not_contact.txt
+
+# Entornos y cachés
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Logs y artefactos
+*.log
+*.zip
+!dist/.gitkeep
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
