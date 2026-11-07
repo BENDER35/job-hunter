@@ -36,7 +36,7 @@ jobs:
 
           repo="${GITLAB_REPO:-BENDER_5000/job-hunter}"
           git remote remove gitlab 2>/dev/null || true
-          git remote add gitlab "https://oauth2:${GITLAB_TOKEN}@gitlab.com/${repo}.git"
+          git remote add gitlab "git@gitlab.com:${repo}.git"
           git fetch --prune --tags gitlab || true
 
           if [ "${GITHUB_REF_TYPE}" = "branch" ]; then
@@ -50,7 +50,7 @@ jobs:
           elif [ "${GITHUB_REF_TYPE}" = "tag" ]; then
             tag="${GITHUB_REF_NAME}"
             remote_sha="$(git ls-remote gitlab "refs/tags/${tag}" | cut -f1 || true)"
-            if [ "${remote_sha}" = "${GITHUB_SHA}" ]; then
+            if [ "${remote_sha}" = "${GITHUB_SHA}" "; then
               echo "GitLab ya tiene el tag ${tag}; no hay nada que hacer."
               exit 0
             fi
