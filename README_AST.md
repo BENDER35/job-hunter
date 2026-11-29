@@ -1,0 +1,61 @@
+# 🤖 Job Hunter
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+> Documentación en castellán, inglés y bable/asturianu.
+
+## Descripción
+
+Búsqueda de empleo semi-automatizada con envío controlado y trazable de candidaturas.
+
+## Ficheros principales
+
+- `job_hunter.py`
+- `jobhunter/cli.py`
+- `jobhunter/config.py`
+- `jobhunter/extract.py`
+- `jobhunter/http.py`
+- `jobhunter/logging_setup.py`
+- `jobhunter/mailer.py`
+- `jobhunter/models.py`
+- `jobhunter/providers/adzuna.py`
+- `jobhunter/providers/arbeitnow.py`
+- `jobhunter/providers/ats.py`
+- `jobhunter/providers/base.py`
+
+
+## Requisitos
+
+- Git y un terminal con Bash (Linux, macOS o WSL).
+- Python 3 o PowerShell, según el script.
+- Permisos d’execución: `chmod +x *.sh`.
+
+## Instalación
+
+```bash
+git clone https://github.com/BENDER35/job-hunter.git
+cd job-hunter
+chmod +x *.sh scripts/*.sh 2>/dev/null || true
+```
+
+## Usu
+
+```bash
+Requisitos: **Python 3.11 o superior** y una cuenta SMTP.
+También puedes instalarlo como comando:
+```
+
+Usa siempres `--help` pa ver les opciones reales.
+
+## Espeyu automáticu
+
+Sincronización bidireccional GitHub ↔ GitLab con GitHub Actions y GitLab CI. Los tokens guárden(se) como secretos (`GITLAB_TOKEN` en GitHub, `GH_TOKEN` en GitLab).
+
+- GitHub: `BENDER35/job-hunter`
+- GitLab: `BENDER_5000/job-hunter`
+
+Pa forzar una sincronización manual, executa `scripts/mirror-to-gitlab.sh` o `scripts/mirror-to-github.sh`.
+
+## Llicencia
+
+Mira el ficheru `LICENSE` del repositoriu.
