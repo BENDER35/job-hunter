@@ -1,4 +1,9 @@
-# 🤖 Job Hunter
+# Mirror Status
+- GitHub: https://github.com/BENDER35/sc_trab_1
+- GitLab: https://gitlab.com/BENDER_5000/sc_trab_1
+
+This project is mirrored between GitHub and GitLab for backup and accessibility.
+
 
 **Búsqueda de empleo semi-automatizada con envío controlado y trazable de candidaturas.**
 
