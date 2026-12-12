@@ -1,10 +1,8 @@
-# Android (GUI + Termux)
+# Android (GUI + Termux) — job hunter
 
-Aplicación Android de **Mirror Status**. La interfaz es una WebView local y los comandos se ejecutan en **Termux** mediante `com.termux.RUN_COMMAND`.
+GUI Android (WebView) con puente a **Termux** (`com.termux.RUN_COMMAND`).
 
-- Paquete: `com.bender35.sctrab1`
-- SDK mínimo: 24 (Android 7)
-- Compilar: `bash android/build.sh` (Android SDK build-tools 35.0.0 + JDK 17/21)
-- CLI Termux: `bash termux/sc-trab-1.sh`
-
-El APK queda en `android/sc-trab-1.apk`.
+- Paquete: `com.bender35.jobhunter` · SDK mínimo 24 · target 35
+- Compilar: `bash android/build.sh` (build-tools 35.0.0 + JDK 21) → `android/job-hunter.apk`
+- CLI Termux: `bash termux/job-hunter.sh`
+- Programa detectado: Python `job_hunter.py`

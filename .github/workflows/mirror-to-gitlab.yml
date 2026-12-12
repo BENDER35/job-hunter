@@ -1,61 +1,36 @@
-name: Mirror to GitLab
+name: Mirror GitHub -> GitLab
 
 on:
   push:
-    branches: ["main"]
-    tags: ["v*"]
+    branches: ['**']
+    tags: ['**']
+  schedule:
+    - cron: '23 */6 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: mirror-to-gitlab-${{ github.repository }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
-concurrency:
-  group: mirror-to-gitlab-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   mirror:
+    name: GitHub -> GitLab (sin force)
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout full history
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Push to GitLab
+      - name: Empujar ramas y etiquetas a GitLab
         env:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
-          GITLAB_REPO: ${{ vars.GITLAB_REPO || 'BENDER_5000/job-hunter' }}
+          GITLAB_MIRROR_TOKEN: ${{ secrets.GITLAB_MIRROR_TOKEN }}
+          GL_TOKEN: ${{ secrets.GL_TOKEN }}
         run: |
-          set -euo pipefail
-
-          if [ -z "${GITLAB_TOKEN:-}" ]; then
-            echo "::error::Falta el secreto GITLAB_TOKEN (project access token con write_repository)."
-            exit 1
+          if [ -z "${GITLAB_TOKEN:-}${GITLAB_MIRROR_TOKEN:-}${GL_TOKEN:-}" ]; then
+            echo "::warning::Falta GITLAB_TOKEN/GITLAB_MIRROR_TOKEN en Secrets: espejo omitido (configuralo, ver PLATAFORMAS.md)"
+            exit 0
           fi
-
-          repo="${GITLAB_REPO:-BENDER_5000/job-hunter}"
-          git remote remove gitlab 2>/dev/null || true
-          git remote add gitlab "git@gitlab.com:${repo}.git"
-          git fetch --prune --tags gitlab || true
-
-          if [ "${GITHUB_REF_TYPE}" = "branch" ]; then
-            branch="${GITHUB_REF_NAME}"
-            remote_sha="$(git ls-remote gitlab "refs/heads/${branch}" | cut -f1 || true)"
-            if [ "${remote_sha}" = "${GITHUB_SHA}" ]; then
-              echo "GitLab ya tiene el commit ${GITHUB_SHA}; no hay nada que hacer."
-              exit 0
-            fi
-            git push --force gitlab "HEAD:refs/heads/${branch}"
-          elif [ "${GITHUB_REF_TYPE}" = "tag" ]; then
-            tag="${GITHUB_REF_NAME}"
-            remote_sha="$(git ls-remote gitlab "refs/tags/${tag}" | cut -f1 || true)"
-            if [ "${remote_sha}" = "${GITHUB_SHA}" "; then
-              echo "GitLab ya tiene el tag ${tag}; no hay nada que hacer."
-              exit 0
-            fi
-            git push --force gitlab "refs/tags/${tag}"
-          else
-            echo "Referencia no soportada: ${GITHUB_REF_TYPE}"
-            exit 1
-          fi
+          bash scripts/mirror.sh --to gitlab

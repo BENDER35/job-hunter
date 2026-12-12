@@ -1,4 +1,4 @@
-package com.bender35.sctrab1;
+package com.bender35.jobhunter;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -12,7 +12,7 @@ import android.webkit.WebViewClient;
 public class MainActivity extends Activity {
     private WebView web;
     private static final String REPO = "BENDER35/job-hunter";
-    private static final String SCRIPT = "termux/sc-trab-1.sh";
+    private static final String SCRIPT = "termux/job-hunter.sh";
 
     @Override
     protected void onCreate(Bundle state) {
@@ -37,7 +37,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public String termuxCommand() {
             String name = REPO.substring(REPO.lastIndexOf('/') + 1);
-            return "pkg install -y python git && cd ~ && " +
+            return "pkg install -y python git findutils && cd ~ && " +
                    "(cd " + name + " 2>/dev/null && git pull || git clone https://github.com/" + REPO + ".git) && " +
                    "cd " + name + " && bash " + SCRIPT;
         }
